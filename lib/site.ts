@@ -2,7 +2,7 @@ export const site = {
   name: 'VoltMart Electronics',
   tagline: 'Electronics Mega Store & Home Appliances',
   legalName: 'VoltMart Electronics Mega Store',
-  url: 'https://voltmart-electronics.example.com',
+  url: 'https://shrishkumar111222.github.io/Electronics-Mega-Store-Appliances',
   description:
     'Electronics mega store for smartphones, laptops, televisions, home appliances and smart home devices. 100+ brands, easy EMI, same-day delivery and authorized warranty.',
   phone: '+919905429650',
