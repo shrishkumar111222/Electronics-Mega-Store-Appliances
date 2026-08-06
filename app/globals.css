@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --retail-blue: #2563eb;
+  --offer-orange: #f97316;
+  --navy: #0f172a;
+  --success: #22c55e;
+  --mist: #f8fafc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-navy antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-extrabold tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-retail-blue text-white;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f97316;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-xl {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold
+           transition-all duration-200 active:scale-[.97] whitespace-nowrap;
+  }
+
+  .btn-primary {
+    @apply btn bg-retail-blue text-white shadow-lift hover:bg-retail-blueDark;
+  }
+
+  .btn-offer {
+    @apply btn bg-offer-orange text-white shadow-[0_12px_40px_-12px_rgba(249,115,22,.55)] hover:bg-offer-orangeDark;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-[#25D366] text-white shadow-[0_12px_40px_-12px_rgba(37,211,102,.55)] hover:bg-[#1ebe5a];
+  }
+
+  .btn-ghost {
+    @apply btn border-2 border-slate-200 bg-white text-navy hover:border-retail-blue hover:text-retail-blue;
+  }
+
+  .btn-dark {
+    @apply btn bg-navy text-white hover:bg-slate-800;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-retail-blue/20 bg-retail-blue/5
+           px-4 py-1.5 text-xs font-bold uppercase tracking-[.14em] text-retail-blue;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:-translate-y-1.5 hover:border-retail-blue/40 hover:shadow-glow;
+  }
+
+  .gradient-text {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .thumb {
+    @apply relative flex items-center justify-center overflow-hidden rounded-xl
+           bg-gradient-to-br from-slate-100 via-white to-slate-200;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f1f5f9 25%, #ffffff 50%, #f1f5f9 75%);
+  background-size: 1000px 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
